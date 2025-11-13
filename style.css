@@ -1,0 +1,532 @@
+/* Reset & layout */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { 
+    font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; text-align: center;
+    color: white; 
+    background-image: url('background.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat ;
+    background-attachment: fixed;
+    background-color: #333;
+    background-blend-mode: overlay;
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('background.gif');
+    overflow-y: auto;
+}
+
+/* Sections */
+section { display: none; width: 90%; max-width: 500px; margin: auto; overflow: visible;}
+section.active { display: block; }
+
+/* Loader */
+.loader { border: 10px solid #f3f3f3; border-top: 10px solid #3498db; border-radius: 50%; width: 80px; height: 80px; margin: 50px auto; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+@keyframes neonGlow {
+    0%, 100% {
+        filter: drop-shadow(-5px 0 10px rgba(138, 43, 226, 0.7)) /* ม่วงทางซ้าย */
+                drop-shadow(5px 0 10px rgba(0, 191, 255, 0.7)); /* ฟ้าทางขวา */
+    }
+    50% {
+        filter: drop-shadow(-7px 0 15px rgba(138, 43, 226, 1)) /* ม่วงเข้มขึ้น */
+                drop-shadow(7px 0 15px rgba(0, 191, 255, 1)); /* ฟ้าเข้มขึ้น */
+    }
+}
+
+#top-logo{
+  max-width: 70%;
+  width: 110px;
+  height: auto;
+  margin-top: 55px;
+  margin-bottom: 1px;
+  animation: neonGlow 2s infinite ease-in-out alternate;
+}
+
+@keyframes rainbowBorder{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+@keyframes pulseGlow{
+  0%, 100%{
+    transition: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 10px rgba(0, 255, 255, 0.4));
+  }
+  50%{
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8)) drop-shadow(0 0 15px rgba(0, 255, 255, 0.6));
+  }
+}
+
+#game-complete-logo{
+  max-width: 90%;
+  width: 350px;
+  height: auto;
+  margin-bottom: 60px;
+  animation: pulseGlow 2s infinite ease-in-out alternate;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+/* Inputs & Buttons */
+input[type="text"] { padding: 10px; width: 80%; max-width: 300px; font-size: 1.2rem; border-radius: 8px; border: 1px solid #ccc; text-align: center; margin-top: 10px; }
+button, .answer-btn { padding: 12px 20px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; margin: 10px 0; width: 80%; max-width: 250px; }
+#play-again-btn { background-color: #f39c12; color: white; } 
+#play-again-btn:hover { background-color: #e67e22; transform: scale(1.05); }
+.answer-btn { background-color: #3498db; color: white; border: none; } 
+.answer-btn:hover { background-color: #2980b9; }
+
+/* Text */
+#question { font-size: 1.5rem; margin: 20px 0; }
+#score, #final-score { font-size: 1.3rem; font-weight: bold; }
+ul { text-align: left; padding-left: 20px; margin-top: 10px; }
+
+/* Responsive */
+@media (max-width: 400px) {
+  #question { font-size: 1.2rem; }
+  .answer-btn, button { font-size: 1rem; padding: 10px 15px; }
+}   
+
+#username {
+  padding: 12px 15px;
+  width: 80%;
+  max-width: 300px;
+  font-size: 1.2rem;
+  text-align: center;
+  background-color: #ecf0f1;
+  color: #34495e;
+  border: 4px solid #2c3e50;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0px 0px #2c3e50,
+              0 0 10px rgba(52, 152, 219, 0.4);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+#username:focus{
+  border-color: #3498db;
+  box-shadow: 4px 4px 0px 0px #3498db,
+              0 0 15px rgba(52, 152, 219, 0.8);
+  background-color: #ffffff;
+}
+
+#username::placeholder{
+  color: #95a5a6;
+  opacity: 1;
+}
+
+#start-game-img-btn{
+  width: 210px;
+  max-width: 70%;
+  height: auto;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: tranform 0.2s ease-in-out;
+}
+
+#start-game-img-btn:hover{
+  transform: scale(1.05);
+}
+
+#game-logo {
+  max-width: 90%;
+  width: 400px;
+  height: auto;
+  margin-bottom: 60px;
+  border-radius: 10px;
+}
+
+#name-prompt-logo {
+    /* กำหนดขนาดให้เล็กและเหมาะสม */
+    width: 199px; /* หรือปรับให้เล็กกว่านี้ เช่น 200px */
+    max-width: 50%; 
+    height: auto;
+    margin: 15px 0 5px 0; /* เว้นระยะห่างด้านบน/ล่าง */
+    
+    animation: blink 1.5s infinite alternate;
+}
+
+.timer-wrapper {
+  display:flex;
+  align-items: center;
+  width: 100%;
+  margin: 15px auto;
+}
+
+#timer-countdown{
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-left: 10px;
+  min-width: 25px;
+  text-align: left;
+}
+
+#timer-container {
+  width: 100%;
+  height: 10px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 15px auto;
+  border:1px solid #555;
+}
+
+#timer-bar {
+  height: 100%;
+  width: 100%;
+  background-color: #2ecc71;
+  border-radius: 5px;
+  transition: width 0.2s linear;
+}
+
+#timer-bar.low-time {
+  background-color: #e74c3c;
+}
+
+#highscore-list {
+  list-style: none;
+  padding: 0;
+  border: 1px solid #555;
+  margin-top: 15px;
+  background-color: rgba(10, 20, 30, 0.8);
+  backdrop-filter: blur(5px);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  max-height: 250px;
+  overflow-y: auto;
+}
+#highscore-list li {
+    padding: 12px 18px;
+    border-bottom: 1px solid #444;
+    font-size: 1.1rem;  
+    text-align: left;
+    color: #f0f0f0;
+}
+#highscore-list li:last-child {
+    border-bottom: none; /* ไม่ต้องมีเส้นขีดที่อันสุดท้าย */
+}
+#highscore-list li.rank-gold { 
+    /* 🏆 เน้นอันดับ 1 */
+    font-weight: bold;
+    color: #ffd700; /* สีทองเข้ม */
+    background-color: rgba(255, 215, 0, 0.1); /* สีครีม */
+}
+#highscore-list li.rank-silver { 
+    /* 🏆 เน้นอันดับ 2 */
+    background-color: rgba(192, 192, 192, 0.1);
+    color:#c0c0c0;
+}
+#highscore-list li.rank-bronze { 
+    /* 🏆 เน้นอันดับ 3 */
+    background-color: rgba(205, 127, 50, 0.1); 
+    color:#cd7f32;
+}
+.answer-btn.correct {
+    background-color: #2ecc71; /* สีเขียว */
+    color:  white;
+    transform: scale(1.05); /* ขยายเล็กน้อย */
+}
+.answer-btn.incorrect {
+    background-color: #e74c3c; /* สีแดง */
+    color: white;
+    opacity: 0.7; /* ทำให้จางลงเล็กน้อย */
+}
+.answer-btn.disabled {
+    pointer-events: none; 
+}
+#mute-btn {
+  position: fixed; /* ให้อยู่กับที่ ไม่เลื่อนตาม */
+  bottom: 20px;    /* ห่างจากขอบล่าง 20px */
+  left: 20px;      /* ห่างจากขอบซ้าย 20px */
+  
+  /* ทำให้เป็นปุ่มกลม */
+  width: 50px;
+  height: 50px;
+  font-size: 1.5rem; /* ขนาดไอคอน */
+  border-radius: 50%; /* ทำให้กลม */
+
+  /* ดีไซน์ */
+  background-color: #ffffff;
+  border: 2px solid #3498db;
+  color: #3498db;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+  /* จัดไอคอนให้อยู่กลาง */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0; /* ลบ padding เดิม */
+  
+  z-index: 1000; /* ให้ปุ่มอยู่เหนือองค์ประกอบอื่น */
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+#mute-btn:hover {
+  transform: scale(1.1);
+  background-color: #f4f4f9;
+}
+.modal {
+  display: none !important; /* ซ่อนไว้ก่อน */
+  position: fixed; 
+  z-index: 2000; /* ให้อยู่ด้านหน้าสุด */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.7); /* พื้นหลังทึบแสง */
+  backdrop-filter: blur(3px);
+}
+
+.modal.active {
+    display: flex !important; /* แสดงเมื่อมีคลาส active */
+    justify-content: center;
+    align-items: center;
+    transform: none !important;
+}
+
+.modal-content {
+  background-color: #f7e1a1;
+  color:#6a4025;
+  margin: auto;
+  padding: 30px 25px;
+  width: 80%;
+  max-width: 380px;
+  border-radius: 12px;
+  position: relative;
+  text-align: center;
+  overflow: visible;
+  z-index: 200;
+  
+  box-shadow: 8px 8px 0px 0px #a0522d,
+              -4px -4px 0px 0px #fff7d5;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.modal-content::before{
+  content: none;
+}
+
+.modal-content h3 {
+    font-family: 'Press Start 2p', cursive;
+    color: #e74c3c;
+    margin-bottom: 15px;
+    font-size: 1.7rem;
+    text-shadow: 2px 2px 0 #fff;
+    line-height: 1.2;
+}
+
+.modal-content p {
+    font-family: 'VT323', monospace;
+    display: block !important;
+    visibility: visible !important;
+    color: #5a2c0f !important;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+.close-btn {
+  color: #a0522d;
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  text-shadow: 1px 1px 0 #fff;
+  transition: color 0.2s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+  color: #8b4513;
+}
+
+#modal-ok-btn {
+    background-color: #6cb65f;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+
+    box-shadow: 5px 5px 0px 0px #3a7536;
+
+    width: 100%;
+    max-width: 180px;
+    transition: all 0.2s ease-out;
+    font-family: 'Press Start 2P', cursive;
+}
+
+#modal-ok-btn:hover {
+    background-color: #5aa150;
+    transform: translateY(-2px) translateX(-2px); /* ล้าง transform ของปุ่มหลัก */
+    box-shadow: 7px 7px 0px 0px #3a7536;
+}
+
+.tutorial-content {
+  background-color: #ffe6aa;
+  border: 5px solid #a0522d;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 10px 10px 0px 0px #a0522d,
+              -5px -5px 0px 0px #ffcc80;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  overflow: visible;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  80% { transform: scale(1.1); opacity: 1;}
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.tutorial-content::before{
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  border: 3px dashed #ff8c00;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: -1;
+  animation: borderPulse 2s infinite alternate;
+}
+
+@keyframes borderPulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% {opacity: 1; transform: scale(1.02); }
+}
+
+.tutorial-title{
+  font-family: 'Press Start 2P', cursive;
+  color: #8b4513;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 0 #fff;
+  line-height: 1.2;
+  padding-left: 35px;
+  padding-right: 35px;
+}
+
+.tutorial-text{
+  font-family: 'VT323', monospace;
+  color: #5a2c0f;
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+  line-height: 1.6;
+  text-align: left;
+  padding-left: 20px;
+  position: relative;
+}
+
+.tutorial-text span{
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 1.5rem;
+  vertical-align: middle;
+  animation: bounceIcon 1s infinite alternate;
+}
+
+@keyframes bounceIcon {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-5px); }
+}
+
+.tutorial-ok-btn {
+    background-color: #4CAF50; /* สีเขียวสดใส */
+    color: white;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 5px 5px 0px 0px #2e8b57; /* เงา Pixel Art */
+    font-family: 'Press Start 2P', cursive;
+}
+
+.tutorial-ok-btn:hover {
+    background-color: #45a049;
+    transform: translateY(-2px) translateX(-2px); /* ยกขึ้นเล็กน้อย */
+    box-shadow: 7px 7px 0px 0px #2e8b57;
+}
+
+.tutorial-close-btn {
+    color: #a0522d; /* สีเดียวกับขอบ */
+    font-size: 35px; /* ใหญ่ขึ้น */
+    right: 18px;
+    top: 10px;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+.tutorial-close-btn:hover,
+.tutorial-close-btn:focus {
+    color: #8b4513; /* เข้มขึ้นเมื่อ hover */
+}
+
+/* เพิ่มปุ่ม Tutorial บนหน้าจอชื่อ */
+#name-screen::before {
+    content: '❔'; /* ไอคอนคำถาม */
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 2.5rem;
+    color: #ffd700; /* สีทอง */
+    text-shadow: 2px 2px 0px #b8860b;
+    cursor: pointer;
+    z-index: 1001; /* ให้อยู่เหนือทุกสิ่ง */
+    transition: transform 0.2s ease-in-out;
+    animation: neonGlow 1.5s infinite alternate; /* ใช้แอนิเมชัน neonGlow ที่มีอยู่แล้ว */
+}
+
+#name-screen::before:hover {
+    transform: scale(1.1);
+}
+
+#result-screen p {
+    font-family: 'Press Start 2P', cursive; /* ฟอนต์ Pixel Art */
+    color: #fff; /* สีขาวเริ่มต้น */
+    font-size: 1.4rem; /* ขนาดฟอนต์ */
+    text-shadow: 2px 2px 0px #ff8c00, /* เงาสีส้มเข้ม (ขอบ) */
+                 -2px -2px 0px #ff8c00, /* เงาสีส้มเข้ม (ขอบ) */
+                 2px -2px 0px #ff8c00, /* เงาสีส้มเข้ม (ขอบ) */
+                 -2px 2px 0px #ff8c00, /* เงาสีส้มเข้ม (ขอบ) */
+                 4px 4px 0px #a0522d; /* เงา Pixel Art ด้านล่างขวา (สีน้ำตาลเข้ม) */
+    margin: 15px auto; /* เพิ่มระยะห่างด้านบน-ล่าง */
+    line-height: 1.4;
+    max-width: 80%; /* จำกัดความกว้างเล็กน้อย */
+}
+
+#final-name {
+    color: #ffd700; /* สีทองสดใสสำหรับชื่อ */
+    text-shadow: 2px 2px 0px #ff8c00, 
+                 -2px -2px 0px #ff8c00, 
+                 2px -2px 0px #ff8c00, 
+                 -2px 2px 0px #ff8c00, 
+                 4px 4px 0px #a0522d;
+}
+
+#final-score {
+    color: #6eff6e; /* สีเขียวสดใสสำหรับคะแนน */
+    text-shadow: 2px 2px 0px #ff8c00, 
+                 -2px -2px 0px #ff8c00, 
+                 2px -2px 0px #ff8c00, 
+                 -2px 2px 0px #ff8c00, 
+                 4px 4px 0px #a0522d;
+}

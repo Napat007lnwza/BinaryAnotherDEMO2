@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 Binary Fun: กุญแจสู่โลกดิจิทัล</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="name-screen" class="active">
+  <img src="logo.png" alt="Binary Fun Logo" id="game-logo">
+
+    <img src="name_prompt.png" alt="Please Enter Your Name" id="name-prompt-logo">
+
+  <input type="text" id="username" placeholder="ชื่อของคุณ">
+
+  <img src="start_game_button.png" alt="Start Game Button" id="start-game-img-btn"></button>
+</section>
+
+<section id="loading-screen">
+  <div class="loader"></div>
+  <p>กำลังโหลดเกม...</p>
+</section>
+
+<section id="game-container">
+  <h2>🔢 คำถาม:</h2>
+
+  <div class="timer-wrapper">
+    <div id="timer-container">
+      <div id="timer-bar"></div>
+  </div>
+  <span id = "timer-countdown">15</span> </div>
+
+    <div id="question"></div>
+  <div class="answers">
+    <button class="answer-btn"></button>
+    <button class="answer-btn"></button>
+    <button class="answer-btn"></button>
+    <button class="answer-btn"></button>
+  </div>
+  <p>คะแนน: <span id="score">0</span></p>
+</section>
+
+<section id="result-screen">
+  <img src="game_complete_logo.png" alt="Game Complete!" id="game-complete-logo">
+  <p>ผู้เล่น: <span id="final-name"></span></p>
+  <p>คะแนน: <span id="final-score"></span></p>
+
+  <img src="top.png" alt="TOP Highscore" id="top-logo">
+
+  <ul id="highscore-list"></ul>
+  <button id="play-again-btn">เล่นอีกครั้ง</button>
+</section>
+
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<button id="mute-btn">🔇</button>
+
+<div id="tutorial-modal" class="modal">
+  <div class="modal-content tutorial-content">
+
+      <span class="close-btn tutorial-close-btn">&times;</span>
+
+      <h3 class="tutorial-title">วิธีเล่น Binary Fun !</h3>
+      <p class="tutorial-text">
+        <span>🚀</span> แปลงเลขฐานให้ถูกต้อง<br>
+        <span>⏱️</span> ตอบให้ไว! มีเวลาจำกัด<br>
+        <span>⬆️</span> ทำคะแนนสูงสุดเพื่อติดอันดับ
+      </p>
+        <button id="tutorial-ok-btn" class="tutorial-ok-btn">เข้าใจแล้ว!</button>
+  </div>
+</div>
+
+<div id="modal-container" class="modal"> 
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        
+        <h3>🚨 ข้อผิดพลาด</h3> 
+        
+        <p id="modal-message">กรุณากรอกชื่อของคุณเพื่อเริ่มเกม!</p>
+        
+        <button id="modal-ok-btn">ตกลง</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
